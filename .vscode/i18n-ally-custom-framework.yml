@@ -1,6 +1,0 @@
-languageIds:
-  - typescriptreact
-usageMatchRegex:
-  - "[^\\w\\d]t\\(['\"`]({key})['\"`]"
-scopeRangeRegex: "(?:getTranslations|useClientTranslations|useServerTranslations)\\(\\s*\\[?\\s*['\"`](.*?)['\"`]"
-monopoly: true

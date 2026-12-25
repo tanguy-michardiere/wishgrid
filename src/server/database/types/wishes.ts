@@ -6,16 +6,14 @@ import { User } from "./user";
 export const WishTitle = z.string().min(4).max(32);
 export const WishDescription = z.string().max(512);
 export const WishLink = z.union([z.string().url().max(512), z.string().max(0)]);
-export const PreprocessedWishLink = z.preprocess(
-	(arg) =>
-		typeof arg === "string" &&
-		arg.length > 0 &&
-		!arg.startsWith("http://") &&
-		!arg.startsWith("https://")
+export const PreprocessedWishLink = z
+	.string()
+	.transform((arg) =>
+		arg.length > 0 && !arg.startsWith("http://") && !arg.startsWith("https://")
 			? `https://${arg}`
 			: arg,
-	WishLink,
-);
+	)
+	.pipe(WishLink);
 
 export const OwnWish = z.object({
 	id: Id,

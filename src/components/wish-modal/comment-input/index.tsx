@@ -3,7 +3,7 @@
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
 import cx from "classix";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { forwardRef, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useCreateCommentMutation } from "../../../hooks/mutations/comments/create";
@@ -31,7 +31,7 @@ export const CommentInput = forwardRef<{ reset: () => void }, Props>(
 
 		const createComment = useCreateCommentMutation(props.userId, { onSuccess: reset });
 
-		function submit(event: FormEvent<HTMLFormElement>) {
+		function submit(event: SubmitEvent<HTMLFormElement>) {
 			handleSubmit((data) => {
 				createComment.mutate({
 					...data,

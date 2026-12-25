@@ -66,7 +66,7 @@ export function Menu(props: Props): JSX.Element {
 									{item.children}
 								</MenuItem>
 								// TODO extract a MenuItem component
-								// biome-ignore lint/nursery/noNestedTernary: TODO
+								// biome-ignore lint/style/noNestedTernary: TODO
 							) : "download" in item ? (
 								<MenuItem
 									as="a"

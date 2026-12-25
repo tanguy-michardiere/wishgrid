@@ -6,4 +6,5 @@ export const FormSchema = z.object({
 	name: UserName,
 	image: z.instanceof(FileList).transform(([file]) => file),
 });
-export type FormSchema = z.infer<typeof FormSchema>;
+export type FormSchema = z.output<typeof FormSchema>;
+export type FormSchemaInput = z.input<typeof FormSchema>;

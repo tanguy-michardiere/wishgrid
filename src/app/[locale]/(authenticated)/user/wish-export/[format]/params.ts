@@ -1,3 +1,1 @@
-import type { Params as LocaleParams } from "../../../../params";
-
-export type Params = LocaleParams & { format: string };
+export type Params = { locale: string; format: string };

@@ -1,9 +1,14 @@
-import { PrismaClient } from "@prisma/client";
-import { formatQuery } from "prisma-query-formatter";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { escapeWhitespace, formatQuery } from "prisma-query-formatter";
 import "server-only";
+import { env } from "../../env";
+import { PrismaClient } from "../../generated/prisma/client";
 import { logger } from "../logger";
 
+const adapter = new PrismaPg({ connectionString: env.DATABASE_URL });
+
 export const databaseClient = new PrismaClient({
+	adapter,
 	log: [
 		{ emit: "event", level: "query" },
 		{ emit: "event", level: "info" },
@@ -13,7 +18,11 @@ export const databaseClient = new PrismaClient({
 });
 
 databaseClient.$on("query", (e) => {
-	logger.debug(formatQuery(e.query.replaceAll('"public".', ""), e.params, { escapeParams: true }));
+	logger.debug(
+		formatQuery(e.query.replaceAll('"public".', ""), e.params, {
+			paramTransformer: escapeWhitespace,
+		}),
+	);
 });
 databaseClient.$on("info", (e) => {
 	logger.info(e.message);

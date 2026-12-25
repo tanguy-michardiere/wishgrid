@@ -53,7 +53,7 @@ export const WishModal = forwardRef<HTMLDialogElement, Props>(function WishModal
 						{/* TODO: check if it doesn't nest p elements */}
 						{t.rich("reservedBy", {
 							name: props.wish.reservedBy.name,
-							you: props.wish.reservedBy.id === currentUser.id,
+							you: String(props.wish.reservedBy.id === currentUser.id),
 							bold,
 						})}
 					</p>
