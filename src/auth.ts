@@ -23,7 +23,7 @@ const nextAuth = NextAuth({
 	adapter,
 	// TODO: customize email
 	providers: [
-		Discord,
+		Discord({ issuer: "https://discord.com" }),
 		Resend(
 			env.NODE_ENV !== "development"
 				? {
