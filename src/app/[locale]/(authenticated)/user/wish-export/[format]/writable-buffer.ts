@@ -1,4 +1,4 @@
-// biome-ignore lint/correctness/noNodejsModules: server only
+// biome-ignore lint/correctness/noNodejsModules: server-only export stream
 import { Writable } from "node:stream";
 import "server-only";
 

@@ -16,13 +16,13 @@ export default function LocaleLayout(props: Props): JSX.Element {
 
 	return (
 		<html lang={locale} suppressHydrationWarning={true}>
-			<Analytics />
-			<SpeedInsights />
 			<body className={cx(variable, "font-sans")}>
 				<ServerProviders>
 					{/* @ts-expect-error incorrect types on trpc.withTRPC */}
 					<ClientProviders>{props.children}</ClientProviders>
 				</ServerProviders>
+				<Analytics />
+				<SpeedInsights />
 			</body>
 		</html>
 	);

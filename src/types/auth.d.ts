@@ -1,4 +1,4 @@
-import type { User } from "@prisma/client";
+import type { User } from "../generated/prisma/client";
 
 declare module "next-auth" {
 	interface Session {

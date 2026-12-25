@@ -1,9 +1,9 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import type { User } from "@prisma/client";
 import type { Session } from "next-auth";
 import NextAuth from "next-auth";
 import Discord from "next-auth/providers/discord";
 import Resend from "next-auth/providers/resend";
+import type { User } from "./generated/prisma/client";
 import "server-only";
 import { env } from "./env";
 import { databaseClient } from "./server/database/client";
@@ -45,13 +45,7 @@ const nextAuth = NextAuth({
 	},
 	callbacks: {
 		// @ts-expect-error in database mode we always have `user` and not `token`
-		session({
-			session,
-			user,
-		}: {
-			session: Session;
-			user: User;
-		}) {
+		session({ session, user }: { session: Session; user: User }) {
 			session.user = user;
 			return session;
 		},

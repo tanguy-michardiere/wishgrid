@@ -1,7 +1,7 @@
 import { stringify as csvStringify } from "csv-stringify/sync";
-import { getTranslations } from "next-intl/server";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { auth } from "../../../../../../auth";
 import { databaseClient } from "../../../../../../server/database/client";
@@ -69,10 +69,13 @@ export async function GET(
 					},
 				}),
 			);
-		case "docx":
-			return new NextResponse(await generateDocx(wishes));
+		case "docx": {
+			const body = await generateDocx(wishes);
+			return new NextResponse(new Uint8Array(body));
+		}
 		case "pdf": {
-			return new NextResponse(await generatePdf(wishes));
+			const body = await generatePdf(wishes);
+			return new NextResponse(new Uint8Array(body));
 		}
 	}
 }

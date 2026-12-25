@@ -11,7 +11,14 @@ type Props = {
 
 export const ClientProviders = trpc.withTRPC(function ClientProviders(props: Props) {
 	return (
-		<ThemeProvider attribute="data-theme" disableTransitionOnChange={true}>
+		<ThemeProvider
+			attribute="data-theme"
+			disableTransitionOnChange={true}
+			scriptProps={{
+				// Keep the SSR initializer executable; client copies must be inert data blocks.
+				type: typeof window === "undefined" ? "text/javascript" : "text/plain",
+			}}
+		>
 			{props.children}
 			<ReactQueryDevtools />
 		</ThemeProvider>

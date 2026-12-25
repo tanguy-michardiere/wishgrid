@@ -1,4 +1,4 @@
-import type { Prisma } from "@prisma/client";
+import type { Prisma } from "../../../generated/prisma/client";
 import "server-only";
 import sharp from "sharp";
 import { z } from "zod";
