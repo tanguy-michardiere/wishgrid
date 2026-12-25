@@ -15,7 +15,7 @@ function sanitizeLocale(locale: string | undefined): (typeof routing.locales)[nu
 	return routing.defaultLocale;
 }
 
-// biome-ignore lint/style/noDefaultExport:
+// biome-ignore lint/style/noDefaultExport: next-intl request configuration
 export default getRequestConfig(async ({ requestLocale }) => {
 	const locale = sanitizeLocale(await requestLocale);
 	return {

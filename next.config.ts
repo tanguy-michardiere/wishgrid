@@ -1,45 +1,43 @@
+import "dotenv/config";
+// biome-ignore lint/correctness/noNodejsModules: resolve the project root
+import { fileURLToPath } from "node:url";
 import withNextBundleAnalyzer from "@next/bundle-analyzer";
 import { createJiti } from "jiti";
+import type { NextConfig } from "next";
 import withNextIntl from "next-intl/plugin";
-import { headers } from "./headers.config.mjs";
-
-// biome-ignore lint/correctness/noNodejsModules:
-import { fileURLToPath } from "node:url";
+import { headers } from "./headers.config";
 
 const jiti = createJiti(fileURLToPath(import.meta.url));
 // ensure all environment variables are defined at build time
 jiti("./src/env");
 
-/** @type {import("next").NextConfig} */
-let nextConfig = {
-	reactStrictMode: true,
-	poweredByHeader: false,
+let nextConfig: NextConfig = {
+	agentRules: false,
+	experimental: { agentUpgrade: false },
 	// type checking is done in CI
 	typescript: { ignoreBuildErrors: true },
-	// linting is done in CI
-	eslint: { ignoreDuringBuilds: true },
+	reactStrictMode: true,
+	reactCompiler: true,
+	headers() {
+		return Promise.resolve([{ source: "/:path*", headers }]);
+	},
+	poweredByHeader: false,
 	images: {
 		remotePatterns: [
 			{ protocol: "https", hostname: "cdn.discordapp.com", port: "", pathname: "/avatars/**" },
 		],
-	},
-	headers() {
-		return Promise.resolve([{ source: "/:path*", headers }]);
 	},
 	/** @param {import("webpack").Configuration} config */
 	// webpack(config) {
 	//   return config;
 	// },
 	serverExternalPackages: ["docx", "pdfkit"],
-	experimental: {
-		reactCompiler: true,
-	},
 };
 
 nextConfig = withNextIntl()(nextConfig);
 
 nextConfig = withNextBundleAnalyzer({
-	// biome-ignore lint/nursery/noProcessEnv:
+	// biome-ignore lint/style/noProcessEnv: bundle analyzer toggle
 	enabled: process.env.ANALYZE === "true",
 })(nextConfig);
 

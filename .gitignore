@@ -3,6 +3,7 @@
 /.next/
 /.vercel/
 /node_modules/
+/src/generated/
 
 /.env
 /tsconfig.tsbuildinfo

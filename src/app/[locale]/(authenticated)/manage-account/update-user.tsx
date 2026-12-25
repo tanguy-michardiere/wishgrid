@@ -2,14 +2,14 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import cx from "classix";
-import { type FormEvent, type JSX, useMemo } from "react";
+import { type JSX, type SubmitEvent, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useCurrentUser } from "../../../../context/current-user/hook";
 import { useUpdateUserMutation } from "../../../../hooks/mutations/users/update";
 import { useRouter } from "../../../../i18n/routing";
 import { getBase64 } from "../../../../utils/base64";
 import { useClientTranslations } from "../../../../utils/translations/client";
-import { FormSchema } from "./form-schema";
+import { FormSchema, type FormSchemaInput } from "./form-schema";
 
 export function UpdateUser(): JSX.Element {
 	const router = useRouter();
@@ -21,14 +21,14 @@ export function UpdateUser(): JSX.Element {
 		register,
 		handleSubmit,
 		formState: { errors },
-	} = useForm<FormSchema>({
+	} = useForm<FormSchemaInput, unknown, FormSchema>({
 		resolver: zodResolver(FormSchema),
 		defaultValues: { name: currentUser.name },
 	});
 
 	const updateUser = useUpdateUserMutation({ onSuccess: router.refresh.bind(router) });
 
-	function submit(event: FormEvent<HTMLFormElement>) {
+	function submit(event: SubmitEvent<HTMLFormElement>) {
 		handleSubmit(async (data) => {
 			if (data.image !== undefined) {
 				updateUser.mutate({

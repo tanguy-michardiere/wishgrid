@@ -1,7 +1,15 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"files": {
-		"ignore": ["**/*.yml"]
+		"includes": [
+			"**",
+			"!**/*.yml",
+			"!**/.next",
+			"!**/.vercel",
+			"!**/node_modules",
+			"!src/generated",
+			"!.zed"
+		]
 	},
 	"vcs": {
 		"enabled": true,
@@ -11,22 +19,27 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"all": true,
 			"correctness": {
+				"noNodejsModules": "error",
 				"useImportExtensions": "off"
 			},
 			"suspicious": {
+				"noConsole": "error",
 				"noReactSpecificProps": "off"
 			},
 			"style": {
-				"useDefaultSwitchClause": "off" // checked by typescript
+				"noCommonJs": "error",
+				"noDefaultExport": "error",
+				"noNestedTernary": "error",
+				"noProcessEnv": "error",
+				"useDefaultSwitchClause": "off", // checked by typescript
+				"noExportedImports": "off",
+				"useComponentExportOnlyModules": "off"
 			},
 			"nursery": {
-				"all": true,
-				"noExportedImports": "off", // conflicts with lint/performance/noBarrelFile
-				"useComponentExportOnlyModules": "off",
-				"useExplicitType": "off", // only useful for exported functions
-				"useImportRestrictions": "off",
+				"useExplicitType": "off" // only useful for exported functions
+			},
+			"security": {
 				"noSecrets": "off"
 			}
 		}
@@ -35,29 +48,23 @@
 		"enabled": true,
 		"lineWidth": 100
 	},
-	"organizeImports": { "enabled": true },
+	"css": {
+		"parser": { "tailwindDirectives": true }
+	},
+	"assist": { "actions": { "source": { "organizeImports": "on" } } },
 	"overrides": [
 		{
-			// VSCode JSON files are actually JSONC
-			"include": [".vscode/*.json"],
-			"json": {
-				"parser": { "allowComments": true }
-			}
-		},
-		{
-			"include": [
-				// NextJS component files use default exports
-				"src/app/**/default.tsx",
-				"src/app/**/error.tsx",
-				"src/app/**/layout.tsx",
-				"src/app/**/loading.tsx",
-				"src/app/**/not-found.tsx",
-				"src/app/**/page.tsx",
-				"src/app/**/template.tsx",
-				"src/middleware.ts",
-				// most config files use default exports
-				"*.config.ts",
-				"*.config.mjs"
+			"includes": [
+				"**/src/app/**/default.tsx",
+				"**/src/app/**/error.tsx",
+				"**/src/app/**/layout.tsx",
+				"**/src/app/**/loading.tsx",
+				"**/src/app/**/not-found.tsx",
+				"**/src/app/**/page.tsx",
+				"**/src/app/**/template.tsx",
+				"**/src/proxy.ts",
+				"**/*.config.ts",
+				"**/*.config.mjs"
 			],
 			"linter": {
 				"rules": {
@@ -66,12 +73,7 @@
 			}
 		},
 		{
-			"include": [
-				// environment variable names are not in camelCase
-				"src/env.ts",
-				// TRPC error codes are not in camelCase
-				"src/utils/server-queries/**/*.ts"
-			],
+			"includes": ["**/src/env.ts", "**/src/utils/server-queries/**/*.ts"],
 			"linter": {
 				"rules": {
 					"style": { "useNamingConvention": "off" }
@@ -80,7 +82,7 @@
 		},
 		{
 			// TailwindCSS config uses non-standard properties
-			"include": ["src/styles.css"],
+			"includes": ["**/src/styles.css"],
 			"linter": {
 				"rules": {
 					"correctness": { "noUnknownProperty": "off" }

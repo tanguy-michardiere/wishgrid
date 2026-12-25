@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { forwardRef, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useUpdateWishMutation } from "../../hooks/mutations/wishes/update";
@@ -66,7 +66,7 @@ export const OwnWishModal = forwardRef<HTMLDialogElement, Props>(function OwnWis
 		},
 	});
 
-	function submit(event: FormEvent<HTMLFormElement>) {
+	function submit(event: SubmitEvent<HTMLFormElement>) {
 		handleSubmit((data) => {
 			updateWish.mutate({
 				id: props.wish.id,
