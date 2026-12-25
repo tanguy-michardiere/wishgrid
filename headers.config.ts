@@ -1,39 +1,40 @@
+import type { Header } from "next/dist/lib/load-custom-routes";
+
 const self = "'self'";
 const data = "data:";
+const blob = "blob:";
+const none = "'none'";
 const unsafeEval = "'unsafe-eval'";
 const unsafeInline = "'unsafe-inline'";
 
-/** @type {Record<string, string[]>} */
-const contentSecurityPolicy = {
+const contentSecurityPolicy: Record<string, string[]> = {
+	"base-uri": [self],
 	"default-src": [self],
-	"connect-src": [self, "*.wishgrid.app", "vitals.vercel-insights.com"],
-	"img-src": [self, data, "cdn.discordapp.com"],
-	"script-src": [self, unsafeEval, unsafeInline, "*.wishgrid.app"],
+	"font-src": [self],
+	"form-action": [self],
+	"frame-ancestors": [none],
+	"frame-src": ["vercel.live"],
+	"img-src": [self, blob, data],
+	"object-src": [none],
+	"script-src": [self, unsafeEval, unsafeInline, "vercel.live"],
 	"style-src": [self, unsafeInline],
 };
 
-/**
- * @param {string} key
- * @param {string} value
- */
-function addSrc(key, value) {
+function addSrc(key: string, value: string) {
 	if (key in contentSecurityPolicy) {
-		// @ts-expect-error checked the line above
+		// @ts-expect-error checked by the line above
 		contentSecurityPolicy[key].push(value);
 	} else {
 		contentSecurityPolicy[key] = [self, value];
 	}
 }
 
-// biome-ignore lint/style/noProcessEnv: runtime configuration
+// biome-ignore lint/style/noProcessEnv: NODE_ENV
 if (process.env.NODE_ENV === "development") {
-	// fonts are fetched in development but replaced by static files in production
-	addSrc("font-src", "fonts.gstatic.com");
 	// mock script used only in development
 	addSrc("script-src", "va.vercel-scripts.com");
 }
 
-/** @type {import("next/dist/lib/load-custom-routes").Header["headers"]} */
 export const headers = [
 	{ key: "X-DNS-Prefetch-Control", value: "on" },
 	{ key: "X-XSS-Protection", value: "1; mode=block" },
@@ -44,7 +45,7 @@ export const headers = [
 	{ key: "Referrer-Policy", value: "origin-when-cross-origin" },
 	{
 		key:
-			// biome-ignore lint/style/noProcessEnv: runtime configuration
+			// biome-ignore lint/style/noProcessEnv: NODE_ENV
 			process.env.NODE_ENV === "production"
 				? "Content-Security-Policy"
 				: "Content-Security-Policy-Report-Only",
@@ -52,4 +53,4 @@ export const headers = [
 			.map(([key, value]) => `${key} ${value.join(" ")}`)
 			.join("; "),
 	},
-];
+] satisfies Header["headers"];
